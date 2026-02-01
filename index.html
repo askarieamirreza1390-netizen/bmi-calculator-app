@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین حساب BMI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #636e72;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        /* حذف فلش‌های افزایش/کاهش در input number */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        input[type=number]::-webkit-outer-spin-button,
+        input[type=number]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #6a11cb;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .unit {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #636e72;
+            font-weight: 500;
+        }
+        
+        button {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        .result {
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 15px;
+            background-color: #f8f9fa;
+            display: none;
+        }
+        
+        .result.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bmi-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .category {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+        
+        .description {
+            color: #636e72;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .bmi-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            background-color: #f1f3f4;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .scale-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .scale-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .scale-range {
+            font-size: 0.8rem;
+            color: #636e72;
+        }
+        
+        .footer {
+            margin-top: 25px;
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+        
+        .school-name {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .designer {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+        
+        .designer-name {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .bmi-scale {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-weight"></i> ماشین حساب BMI</h1>
+        <p class="subtitle">شاخص توده بدنی خود را محاسبه کنید</p>
+        
+        <div class="input-group">
+            <label for="weight"><i class="fas fa-weight-hanging"></i> وزن (کیلوگرم)</label>
+            <div class="input-container">
+                <input type="number" id="weight" placeholder="مثال: 70" min="1" max="300" step="0.1">
+                <span class="unit">kg</span>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label for="height"><i class="fas fa-ruler-vertical"></i> قد (سانتیمتر)</label>
+            <div class="input-container">
+                <input type="number" id="height" placeholder="مثال: 175" min="50" max="250" step="0.1">
+                <span class="unit">cm</span>
+            </div>
+        </div>
+        
+        <button id="calculateBtn">
+            <i class="fas fa-calculator"></i> محاسبه BMI
+        </button>
+        
+        <div class="result" id="result">
+            <div class="bmi-value" id="bmiValue">0</div>
+            <div class="category" id="bmiCategory">دسته‌بندی</div>
+            <p class="description" id="bmiDescription">توضیحات در اینجا نمایش داده می‌شود</p>
+        </div>
+        
+        <div class="bmi-scale">
+            <div class="scale-item" style="color: #3498db;">
+                <div class="scale-title">کم‌وزن</div>
+                <div class="scale-range">کمتر از ۱۸.۵</div>
+            </div>
+            <div class="scale-item" style="color: #2ecc71;">
+                <div class="scale-title">نرمال</div>
+                <div class="scale-range">۱۸.۵ تا ۲۴.۹</div>
+            </div>
+            <div class="scale-item" style="color: #f39c12;">
+                <div class="scale-title">اضافه‌وزن</div>
+                <div class="scale-range">۲۵ تا ۲۹.۹</div>
+            </div>
+            <div class="scale-item" style="color: #e74c3c;">
+                <div class="scale-title">چاق</div>
+                <div class="scale-range">۳۰ به بالا</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="school-name">دبیرستان شهید صدوقی یزد</div>
+            <div class="designer">
+                 <span class="designer-name"></span>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.8rem;"></p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">این محاسبه تقریبی است. برای تفسیر دقیق‌تر با پزشک مشورت کنید.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calculateBtn').addEventListener('click', calculateBMI);
+        
+        document.getElementById('weight').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateBMI();
+        });
+        
+        document.getElementById('height').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateBMI();
+        });
+        
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                alert("لطفاً مقادیر معتبر برای وزن و قد وارد کنید.");
+                return;
+            }
+            
+            const bmi = weight / (height * height);
+            const roundedBMI = bmi.toFixed(1);
+            
+            let category, description, color;
+            
+            if (bmi < 18.5) {
+                category = "کم‌وزن";
+                description = "شما در محدوده کم‌وزن هستید. ممکن است نیاز به افزایش وزن داشته باشید.";
+                color = "#3498db";
+            } else if (bmi < 25) {
+                category = "وزن نرمال";
+                description = "تبریک! شما در محدوده وزن سالم هستید. سعی کنید این وزن را حفظ کنید.";
+                color = "#2ecc71";
+            } else if (bmi < 30) {
+                category = "اضافه‌وزن";
+                description = "شما در محدوده اضافه‌وزن هستید. توصیه می‌شود فعالیت بدنی خود را افزایش دهید.";
+                color = "#f39c12";
+            } else {
+                category = "چاقی";
+                description = "شما در محدوده چاقی هستید. بهتر است با یک متخصص تغذیه مشورت کنید.";
+                color = "#e74c3c";
+            }
+            
+            document.getElementById('bmiValue').textContent = roundedBMI;
+            document.getElementById('bmiCategory').textContent = category;
+            document.getElementById('bmiCategory').style.color = color;
+            document.getElementById('bmiDescription').textContent = description;
+            
+            const bmiValueElement = document.getElementById('bmiValue');
+            bmiValueElement.style.background = `linear-gradient(to right, ${color}, ${color}99)`;
+            bmiValueElement.style.webkitBackgroundClip = 'text';
+            bmiValueElement.style.webkitTextFillColor = 'transparent';
+            
+            document.getElementById('result').classList.add('active');
+            
+            document.getElementById('result').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+        
+        window.addEventListener('load', function() {
+            document.getElementById('weight').value = "70";
+            document.getElementById('height').value = "175";
+        });
+    </script>
+</body>
+</html>
